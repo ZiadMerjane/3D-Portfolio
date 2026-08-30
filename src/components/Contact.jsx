@@ -1,4 +1,3 @@
-import emailjs from "@emailjs/browser";
 import { motion, useAnimation } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -14,11 +13,42 @@ const Contact = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null); // null | "success" | "error"
   const controls = useAnimation();
 
   useEffect(() => {
     controls.start("show");
   }, [controls]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setStatus(null);
+
+    try {
+      const response = await fetch(formRef.current.action, {
+        method: "POST",
+        body: new FormData(formRef.current),
+        headers: { Accept: "application/json" },
+      });
+
+      if (response.ok) {
+        setStatus("success");
+        setForm({ name: "", email: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch (error) {
+      setStatus("error");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div
@@ -47,6 +77,8 @@ const Contact = () => {
         <h3 className={styles.sectionText}>Contact</h3>
 
         <form
+          ref={formRef}
+          onSubmit={handleSubmit}
           action="https://getform.io/f/adrnvpka"
           method="POST"
           className="mt-12 gap-4 flex flex-col"
@@ -55,29 +87,47 @@ const Contact = () => {
           <input
             type="text"
             name="name"
+            value={form.name}
+            onChange={handleChange}
             placeholder="Enter your full name"
             className="bg-tertiary p-4 text-white border font-medium"
+            required
           />
           <span className='text-white font-medium mt-3'>Email Address</span>
           <input
-            type="text"
+            type="email"
             name="email"
+            value={form.email}
+            onChange={handleChange}
             placeholder="Enter your email address"
             className="bg-tertiary p-4 text-white border font-medium"
+            required
           />
           <span className='text-white font-medium mt-3'>Message</span>
           <textarea
             name="message"
+            value={form.message}
+            onChange={handleChange}
             placeholder="Enter your message"
             rows="10"
             className="bg-tertiary p-4 text-white border font-medium"
+            required
           />
           <button
             type='submit'
-            className='bg-tertiary py-3 px-8 w-fit text-white font-bold shadow-md shadow-primary '
+            disabled={loading}
+            className='bg-tertiary py-3 px-8 w-fit text-white font-bold shadow-md shadow-primary disabled:opacity-60'
           >
             {loading ? "Sending..." : "Send"}
           </button>
+          {status === "success" && (
+            <p className="text-green-400 font-medium">Thanks! Your message has been sent.</p>
+          )}
+          {status === "error" && (
+            <p className="text-red-400 font-medium">
+              Something went wrong — please try again or email me directly.
+            </p>
+          )}
         </form>
       </motion.div>
     </div>

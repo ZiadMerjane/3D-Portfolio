@@ -1,30 +1,42 @@
-![Portfolio](https://github.com/user-attachments/assets/496dd9cc-96e6-45b9-8775-f259207e100f)
+![Portfolio hero screenshot](docs/screenshot-hero.jpg)
 
-👋 Introduction
-Welcome to my 3D interactive portfolio, a web-based experience crafted with care using modern JavaScript technologies and voxel-style visuals. This portfolio isn't just a place to list my work—it's a project in itself.
+# 3D Portfolio
 
-Built with Three.js, React, and Framer Motion, it reflects my passion for creating immersive, responsive, and creative user experiences. Whether you're a potential employer, collaborator, or curious visitor—this portfolio invites you to explore who I am, what I build, and how I think.
+**[Live demo →](https://3-d-portfolio-neon-two.vercel.app)**
 
-🛠️ Tech Stack
-Vite – Lightning-fast build tooling
+An interactive 3D personal portfolio built with Three.js, React, and Framer Motion, using
+voxel-style visuals (MagicaVoxel assets). Sections cover an intro, project showcase, experience
+timeline, and a contact form.
 
-React – UI development
+## Tech stack
 
-Tailwind CSS – Utility-first styling
+- Vite — build tooling
+- React — UI
+- Tailwind CSS — styling
+- Three.js / @react-three/drei — 3D rendering
+- Framer Motion / GSAP — animation
+- Deployed on Vercel
 
-Three.js – 3D engine for rendering interactive scenes
+## Running locally
 
-Framer Motion – Smooth animations
+```bash
+npm install
+npm run dev
+```
 
-Node.js + MongoDB (Coming Soon) – For full backend integration
+`npm run build` produces a production build in `dist/` (gitignored, not committed).
 
-GitHub Pages – Hosting the static site
+## Contact form
 
-💡 Highlights
-Gamified world using voxel assets from MagicaVoxel
+The contact form posts to a [getform.io](https://getform.io) endpoint via `fetch`, with real
+loading/success/error state.
 
-Responsive on desktop, tablet, and mobile
+## Known limitations
 
-Future plans include user login, messages, and real-time portfolio stats
-
-Fully open source and version-controlled
+- No automated tests or CI configured.
+- The main JS bundle is ~1.1MB (314KB gzipped) with no code-splitting — a future improvement
+  would be lazy-loading the Three.js scene.
+- `npm audit` currently reports 5 remaining moderate/high advisories, all requiring a major
+  version bump of `vite` or `react-router-dom` (breaking changes) to fully resolve — deferred
+  rather than force-upgraded without testing.
+- On some viewport widths the hero 3D model can visually overlap the intro text.
